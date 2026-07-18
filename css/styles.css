@@ -1,0 +1,544 @@
+/* =========================================
+   VARIABLES GLOBALES (Tema Claro y Oscuro)
+   ========================================= */
+:root {
+    /* Login y Base */
+    --primary-color: #d85a27;
+    --primary-hover: #b94b1f;
+    --text-color: #ffffff;
+    --bg-overlay: rgba(0, 0, 0, 0.65);
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Variables Modo Claro (Dashboard) */
+    --bg-body: #f4f6f8;
+    --bg-header: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #222222;
+    --text-muted: #666666;
+    --border-color: #e0e0e0;
+    --border-light: #eee;
+    --hover-bg: #f8f9fa;
+    --row-hover: #fafbfc;
+    
+    /* Inputs y Botones Nav */
+    --input-bg: #ffffff;
+    --input-text: #333333;
+    --input-border: #ddd;
+    --btn-nav-bg: #e9ecef;
+    --btn-nav-text: #333333;
+    --btn-nav-hover: #d3d9df;
+}
+
+/* Clases Modo Oscuro */
+body.dark-theme {
+    --bg-body: #121212;
+    --bg-header: #1e1e1e;
+    --bg-card: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #aaaaaa;
+    --border-color: #333333;
+    --border-light: #2a2a2a;
+    --hover-bg: #2a2a2a;
+    --row-hover: #222222;
+    
+    --input-bg: #2a2a2a;
+    --input-text: #e0e0e0;
+    --input-border: #444444;
+    --btn-nav-bg: #333333;
+    --btn-nav-text: #e0e0e0;
+    --btn-nav-hover: #444444;
+}
+
+/* Transición suave al cambiar de tema */
+body, header, div, section, table, th, td, input, button, dialog, h1, h2, p {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* =========================================
+   RESET Y ESTILOS BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-image: url('../Rick.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL (Estructura Dividida)
+   ========================================= */
+.auth-wrapper {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
+}
+
+.welcome-side {
+    flex: 1;
+    padding: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome-side h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.welcome-side p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 450px;
+    color: #e0e0e0;
+}
+
+.form-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: var(--bg-overlay);
+    backdrop-filter: blur(5px);
+}
+
+.form-side section {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-side h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.form-side p {
+    margin-bottom: 1.5rem;
+    color: #cccccc;
+}
+
+/* =========================================
+   ELEMENTOS DEL FORMULARIO
+   ========================================= */
+.input-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    font-size: 1rem;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 0 3px rgba(216, 90, 39, 0.4);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.auth-links {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.auth-links button {
+    background: none;
+    border: none;
+    color: #a8a8a8;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.auth-links button:hover {
+    color: var(--text-color);
+}
+
+/* =========================================
+   ESTILOS DE ICONOS Y NUEVOS COMPONENTES
+   ========================================= */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    margin-left: -6px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    color: #666666;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+/* Mensajes de Error */
+.input-error {
+    border: 2px solid #ff4d4d !important;
+    background-color: rgba(255, 77, 77, 0.05) !important;
+}
+
+.error-message {
+    color: #ff4d4d;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   PANTALLA DE GESTIÓN (DASHBOARD)
+   ========================================= */
+.dashboard-body {
+    background-image: none !important; 
+    background-color: var(--bg-body);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text-main);
+    display: block !important; 
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    width: 100%;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+
+.btn-nav {
+    text-decoration: none;
+    padding: 10px 18px;
+    background-color: var(--btn-nav-bg);
+    color: var(--btn-nav-text);
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-nav:hover { background-color: var(--btn-nav-hover); }
+.btn-outline { background-color: transparent; border: 2px solid var(--border-color); color: var(--text-main); }
+.btn-outline:hover { background-color: var(--hover-bg); border-color: var(--text-muted); }
+.btn-danger { background-color: #ff4d4d; color: white; }
+.btn-danger:hover { background-color: #cc0000; color: white; }
+
+.dashboard-main {
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; 
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Buscador y Tabla */
+#search-character, .search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: border-color 0.3s;
+}
+
+#search-character:focus, .search-input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.list-container {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow-x: auto; 
+    border: 1px solid var(--border-color);
+    width: 100%;
+}
+
+.modern-list {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.modern-list thead {
+    background-color: var(--hover-bg);
+    border-bottom: 2px solid var(--border-light);
+}
+
+.modern-list th {
+    padding: 18px 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.modern-list td {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.modern-list tr:last-child td {
+    border-bottom: none;
+}
+
+.modern-list tbody tr {
+    transition: background-color 0.2s;
+}
+
+.modern-list tbody tr:hover {
+    background-color: var(--row-hover);
+}
+
+/* =========================================
+   ESTILOS DE MODALES
+   ========================================= */
+#character-modal, #episode-modal, .custom-modal {
+    margin: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 0; 
+    max-width: 400px;
+    width: 90%;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+#character-modal::backdrop, #episode-modal::backdrop, .custom-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+#modal-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 4px solid var(--bg-body);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#modal-name {
+    margin-bottom: 15px;
+    color: var(--text-main);
+    font-size: 1.8rem;
+}
+
+#modal-species, #modal-details {
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+#close-modal {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--btn-nav-bg);
+    color: var(--btn-nav-text);
+    transition: background-color 0.2s;
+}
+#close-modal:hover {
+    background-color: var(--btn-nav-hover);
+}
+
+.modal-text-container { display: block; }
+.modal-form-container { display: none; width: 100%; }
+.modal-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Desactiva animaciones temporalmente para evitar el parpadeo */
+.no-transition, .no-transition * {
+    transition: none !important;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+   ========================================= */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px;
+    }
+    .header-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .dashboard-main {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .auth-wrapper {
+        flex-direction: column;
+        background: rgba(0,0,0,0.6);
+    }
+    .welcome-side {
+        flex: none;
+        padding: 3rem 2rem 1rem 2rem;
+        text-align: center;
+        align-items: center;
+    }
+    .welcome-side h1 { font-size: 2.5rem; }
+    .welcome-side p { font-size: 1rem; }
+    .form-side {
+        flex: 1;
+        padding: 2rem;
+        background-color: transparent;
+        backdrop-filter: none;
+        align-items: flex-start;
+    }
+}

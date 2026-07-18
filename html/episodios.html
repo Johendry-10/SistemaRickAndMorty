@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episodios - Rick and Morty</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="dashboard-body">
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+
+    <header class="dashboard-header">
+        <h1>Gestión de Episodios</h1>
+        <div class="header-nav">
+            <a href="personajes.html" class="btn-nav">Ir a Personajes</a>
+            <button id="theme-toggle" class="btn-nav btn-outline">Cambiar Tema</button>
+            <a href="../index.html" class="btn-nav btn-danger">Salir</a>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        
+        <input type="text" id="search-episode" class="search-input" placeholder="Buscar episodio por nombre...">
+
+        <section class="list-container">
+            <table id="episodes-table" class="modern-list">
+                <thead>
+                    <tr>
+                        <th data-sort="id">ID ↕</th>
+                        <th data-sort="name">NOMBRE ↕</th>
+                        <th data-sort="air_date">FECHA DE EMISIÓN ↕</th>
+                        <th data-sort="episode">CÓDIGO ↕</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody id="episodes-body">
+
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+   
+    <dialog id="episode-modal" class="custom-modal">
+        <div class="modal-content">
+            
+            <div id="modal-data" class="modal-text-container">
+                <h2 id="modal-name"></h2>
+                <p id="modal-details"></p>
+            </div>
+            <div id="modal-edit-form" class="modal-form-container">
+            </div>
+
+            <div class="modal-actions">
+                <button id="edit-btn" class="btn-nav">Editar</button>
+                <button id="close-modal" class="btn-danger">Cerrar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../scripts/episodios.js"></script>
+</body>
+</html>

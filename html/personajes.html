@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty - Personajes</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="dashboard-body">
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme', 'no-transition');
+            
+            setTimeout(() => {
+                document.body.classList.remove('no-transition');
+            }, 1);
+        }
+    </script>
+    
+    <header class="dashboard-header">
+        <h1>Gestión de Personajes</h1>
+        <nav class="header-nav">
+            <a href="episodios.html" class="btn-nav">Ir a Episodios</a>
+            <button id="theme-toggle" class="btn-nav btn-outline">Cambiar Tema</button>
+            <a href="../index.html" class="btn-nav btn-danger">Salir</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <section class="controls full-width">
+            <input type="text" id="search-character" placeholder="Buscar personaje por nombre...">
+        </section>
+
+        <section class="list-container full-width">
+            <table id="characters-table" class="modern-list">
+                <thead>
+                    <tr>
+                        <th data-sort="id">ID ↕</th>
+                        <th data-sort="name">Nombre ↕</th>
+                        <th data-sort="species">Especie ↕</th>
+                        <th data-sort="gender">Género ↕</th>
+                        <th data-sort="type">Tipo ↕</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="characters-body">
+                </tbody>
+            </table>
+        </section>
+
+        <dialog id="character-modal">
+            <div class="modal-content">
+                <img id="modal-image" src="" alt="Foto del personaje">
+
+                <div id="modal-data">
+                    <h2 id="modal-name"></h2>
+                    <p id="modal-species"></p>
+                </div>
+
+                <div id="modal-edit-form" style="display: none; width: 100%;">
+
+                </div>
+
+                <div style="margin-top: 15px; display: flex; gap: 10px; justify-content: center; width: 100%;">
+                    <button id="edit-btn" class="btn-nav">Editar</button>
+                    <button id="close-modal" class="btn-danger">Cerrar</button>
+                </div>
+            </div>
+        </dialog>
+    </main>
+
+    <script src="../scripts/app.js"></script>
+</body>
+</html>
